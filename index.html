@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en" data-results="hide">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yinuo (Andy) Zhang</title>
+<meta name="description" content="Yinuo (Andy) Zhang: data science at Brown (Sc.M. 2027). SQL metric analysis, NLP topic modeling, RAG agents and LLM serving performance research on AWS Trainium2.">
+<meta property="og:title" content="Yinuo (Andy) Zhang">
+<meta property="og:description" content="Data science, NLP, RAG agents and LLM serving performance research.">
+<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff4a1c'/%3E%3Ctext x='32' y='43' font-family='Arial Narrow,Arial,sans-serif' font-weight='800' font-size='28' text-anchor='middle' fill='%23170c08'%3EYZ%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Yinuo Zhang","alternateName":["Andy Zhang","张一诺"],"email":"mailto:yinuo_zhang3@brown.edu","affiliation":{"@type":"CollegeOrUniversity","name":"Brown University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of California, Santa Barbara"},"knowsAbout":["Data science","SQL metric analysis","Topic modeling","Retrieval-augmented generation","Retrieval evaluation","LLM serving performance","AWS Trainium"]}</script>
+<script>try{var L=localStorage.getItem('lang')}catch(e){}if(!L)L=/^zh/i.test(navigator.language||'')?'zh':'en';document.documentElement.lang=L==='zh'?'zh-CN':'en';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a personal site with the exactness of an annual report: few colours, measured claims
+   IDEA   a profiler trace: the career drawn as lanes of spans on one time axis, like a device timeline
+   PICTURE the full-bleed vermilion trace band under the name; every span links to its section
+   COLOUR white ground, near-black ink, vermilion #ff4a1c as the solid mass and the lead mark; night on #120d0b
+   TYPE   Sofia Sans Condensed 800 for display, Instrument Sans for text, system CJK fallback for Chinese
+   LAYOUT laptop: name and lead left, four key figures right, trace band beneath; phone: stacked, trace scrolls sideways */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#151110,#f3ede9);--mute:light-dark(#5d5552,#b6aca7);--line:light-dark(#e7e1de,#30262a);--soft:light-dark(#fff3ef,#1e1411);--v:light-dark(#ff4a1c,#ff6a43);--band:light-dark(#ff4a1c,#e5441d);--bi:#170c08;--d:"Sofia Sans Condensed","Arial Narrow","PingFang SC","Microsoft YaHei",sans-serif;--t:"Instrument Sans",system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--t);overflow-x:clip;-webkit-font-smoothing:antialiased}
+:root:lang(zh) .en{display:none}
+:root:not(:lang(zh)) .zh{display:none}
+:root:not([data-results=hide]) .hold{display:none}
+.lim{margin:18px 0 0;font-size:15px;color:var(--mute);max-width:62ch}
+.lim b{color:var(--ink)}
+.route{margin:clamp(32px,4vw,52px) 0 0}
+.route ol{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:14px}
+.route li{position:relative;padding-top:34px;font-size:14px;line-height:1.45;color:var(--mute)}
+.route li::before{content:"";position:absolute;top:0;left:0;width:24px;height:24px;border-radius:50%;background:var(--bg);border:4px solid var(--v);box-sizing:border-box;z-index:1}
+.route li.k::before{background:var(--v)}
+.route li:not(:last-child)::after{content:"";position:absolute;top:10px;left:24px;right:-14px;height:4px;background:var(--v)}
+.route b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+a{color:inherit;text-decoration-color:var(--v);text-decoration-thickness:2px;text-underline-offset:3px}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:var(--d);font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.2vw,52px);max-width:min(100%,940px)}
+h3{font-size:clamp(22px,2.1vw,28px)}
+p{margin:0 0 1em}
+.band{padding:clamp(44px,6vw,92px) max(5vw,16px);border-top:1px solid var(--line)}
+.in{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px 16px;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{font:800 24px/1 var(--d);text-decoration:none;white-space:nowrap}
+.links{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:500;color:var(--mute)}
+.links a:hover,.links a:focus-visible{color:var(--ink);background:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px/1 var(--t);text-decoration:none;white-space:nowrap;cursor:pointer}
+.btn.o{background:transparent;color:var(--ink)}
+.btn:hover{filter:brightness(1.15)}
+.btn.o:hover{background:var(--soft)}
+.btn:focus-visible,.links a:focus-visible,.sp:focus-visible{outline:3px solid var(--v);outline-offset:2px}
+.hero{border-top:0;padding-top:clamp(36px,5vw,72px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
+.who{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(16px,2vw,28px);align-items:center}
+.ph{width:clamp(84px,9vw,124px);aspect-ratio:1;object-fit:cover;object-position:50% 26%;border-radius:50%;background:var(--soft)}
+h1{font-size:clamp(46px,7.2vw,104px);letter-spacing:-.02em}
+.alt{margin:8px 0 0;font:600 clamp(17px,1.6vw,21px)/1.3 var(--t);color:var(--mute)}
+.lead{grid-column:1/-1;margin:26px 0 10px;font-size:clamp(17px,1.45vw,19.5px);line-height:1.6;max-width:64ch}
+.seek{grid-column:1/-1;margin:0 0 20px;color:var(--mute)}
+.cta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:0;border-top:3px solid var(--ink)}
+.figs a{display:block;color:inherit;padding:14px 0 16px;border-bottom:1px solid var(--line);text-decoration:none}
+.figs a:hover .fd{color:var(--ink)}
+.figs .fv{display:block;font:800 clamp(34px,3.6vw,50px)/1 var(--d);color:var(--v);white-space:nowrap;letter-spacing:-.01em}
+.figs .fd{display:block;margin-top:6px;font-size:14px;line-height:1.45;color:var(--mute)}
+.trace{background:var(--band);color:var(--bi);border-top:0}
+.trace .hd{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 40px;margin-bottom:22px}
+.trace h2{font-size:clamp(28px,3.3vw,44px);max-width:22em}
+.trace .hd p{margin:0;max-width:46ch;font-size:15px;font-weight:500}
+.tw{overflow-x:auto;padding-bottom:8px;scrollbar-color:var(--bi) transparent}
+.plot{position:relative;min-width:860px;display:grid;grid-template-columns:7em minmax(0,1fr);row-gap:10px;padding-top:30px}
+.ln{position:sticky;left:0;z-index:2;align-self:stretch;display:flex;align-items:center;background:var(--band);font-weight:700;font-size:14px}
+.tr{position:relative;height:46px}
+.gl{position:absolute;top:0;bottom:0;left:7em;right:0;pointer-events:none}
+.gl i{position:absolute;top:22px;bottom:26px;width:1px;background:rgba(23,12,8,.24)}
+.gl .now{width:2px;top:0;background:var(--bi)}
+.gl .now b{position:absolute;top:0;left:8px;font-size:13px;font-style:normal;white-space:nowrap}
+.gl .yr{position:absolute;bottom:0;transform:translateX(-50%);font-size:13px;font-weight:600}
+.axis{grid-column:1/-1;height:22px}
+.sp{position:absolute;top:0;height:100%;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:7px;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;transform-origin:left center;animation:grow .8s cubic-bezier(.2,.7,.2,1) both}
+.sp.k0{background:var(--bi);color:#fff;overflow:hidden}
+.sp.k1{background:#fff;color:var(--bi)}
+.sp small{font-size:13px;font-weight:500;opacity:.72}
+.sp.hat{border:2px solid var(--bi)}
+.sp.out{padding:0;overflow:visible}
+.sp.out .lb{position:absolute;left:calc(100% + 8px);color:var(--bi)}
+.sp.out.l .lb{left:auto;right:calc(100% + 8px)}
+.sp.fz{background:linear-gradient(90deg,rgba(255,255,255,0),#fff 75%)}
+.sp:hover{box-shadow:0 0 0 3px var(--bi)}
+@keyframes grow{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sp{animation:none}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:clamp(24px,3vw,40px)}
+.two.w{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.ctx{font-size:18px;max-width:62ch}
+.meta{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:0 0 22px;font-size:15px}
+.meta dt{color:var(--mute)}
+.meta dd{margin:0}
+ul.m{margin:10px 0 0;padding-left:1.15em}
+ul.m li{margin:.4em 0}
+ul.m li::marker{color:var(--v)}
+code{font-size:.92em;overflow-wrap:anywhere}
+.panel{background:var(--soft);border-radius:14px;padding:clamp(18px,2.4vw,30px);margin:0}
+.panel h3{margin-bottom:6px}
+.cap{margin:14px 0 0;font-size:14px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:4px 0 6px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+.dot.o{border:3px solid var(--ink)}
+.dot.f{background:var(--v)}
+.dot.k{background:var(--ink)}
+.dot.g,.dot.m{background:var(--c3)}
+.dot.s1{background:var(--v)}
+.dot.s2{background:var(--c2)}
+.dot.s3{background:var(--ink)}
+.dot.s4{background:var(--c4)}
+#research{--c2:color-mix(in srgb,var(--v) 40%,var(--soft));--c3:color-mix(in srgb,var(--ink) 50%,var(--soft));--c4:color-mix(in srgb,var(--ink) 13%,var(--soft))}
+#research .two{align-items:start}
+.two.r{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.two.flip{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.two.flip>:first-child{order:2}
+.q{margin-top:clamp(48px,6vw,88px);padding-top:clamp(28px,3.5vw,44px);border-top:1px solid var(--line)}
+.q>.two:first-child,.q.two{margin-top:0}
+.q h3{margin-bottom:12px}
+.q .panel h3{margin-bottom:6px}
+.hb{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.hb .gh{font-weight:700;font-size:15px;margin-top:4px}
+.hb .gh:not(:first-child){margin-top:12px}
+.hb .hr{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.hb .n{font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.25}
+.hb .n small{display:block;font-size:12.5px;color:var(--mute)}
+.hb .hr.hi .n{font-weight:700}
+.hb .hr.hi .n small{color:var(--ink);font-weight:700}
+.hb .t{position:relative;display:grid;gap:4px;margin-right:3.4em}
+.hb .t::before{content:"";position:absolute;top:-7px;bottom:-7px;left:var(--ref);border-left:2px dashed color-mix(in srgb,var(--ink) 45%,transparent)}
+.hb.z .t::before{border-left-style:solid;border-color:var(--ink);margin-left:-1px}
+.hb .bar{position:relative;height:12px;border-radius:3px;background:var(--v)}
+.hb .bar.g{background:var(--c3)}
+.hb .bar.k{background:var(--ink)}
+.hb .bar em{position:absolute;left:calc(100% + 3px);padding:2px 3px;background:var(--soft);top:50%;transform:translateY(-50%);font:600 12.5px/1 var(--t);white-space:nowrap;font-variant-numeric:tabular-nums}
+.stk{display:grid;gap:14px;margin-top:18px}
+.stk .sl{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.stk .tr2{display:flex;align-items:center;gap:10px}
+.stk .sb{flex:none;display:flex;height:32px;border-radius:4px;overflow:hidden}
+.stk .sb i{display:flex;align-items:center;justify-content:center;font:600 12.5px/1 var(--t);font-style:normal;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+.stk .s1{background:var(--v);color:#170c08}
+.stk .s2{background:var(--c2);color:var(--ink)}
+.stk .s3{background:var(--ink);color:var(--bg)}
+.stk .s4{background:var(--c4);color:var(--ink)}
+.stk .tot{font:800 22px/1 var(--d);white-space:nowrap}
+.pp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;margin-top:14px}
+.fig2 .pt{display:block;font-weight:700;font-size:15px}
+.fig2 svg{display:block;width:100%;height:auto;overflow:visible}
+.fig2 .gr{stroke:color-mix(in srgb,var(--ink) 12%,transparent)}
+.fig2 .ax{stroke:color-mix(in srgb,var(--ink) 50%,transparent)}
+.fig2 .tk,.fig2 .at{fill:var(--mute);font:12px var(--t)}
+.fig2 .lab{fill:currentColor;font:700 13px var(--t);paint-order:stroke;stroke:var(--soft);stroke-width:5px;stroke-linejoin:round}
+.fig2 .c-k{color:var(--ink)}
+.fig2 .c-f{color:var(--v)}
+.fig2 .c-m{color:var(--c3)}
+.fig2 polyline{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round}
+.fig2 .pt0{fill:currentColor}
+.fig2 .ring{fill:none;stroke:currentColor;stroke-width:2}
+.stats.one{grid-template-columns:minmax(0,1fr);max-width:26em}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:22px 0 0}
+.stats div{border-top:3px solid var(--ink);padding-top:12px}
+.stats dt{font:800 clamp(34px,3.4vw,46px)/1 var(--d);white-space:nowrap}
+.stats dd{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--mute)}
+.rows{display:grid;gap:12px;margin:16px 0 0;padding:0;list-style:none}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) 5.4em 4em;grid-template-areas:"n v k" "b b b";gap:4px 12px;align-items:baseline;font-size:15px}
+.rw.h{font-size:13px;color:var(--mute);font-weight:600;grid-template-areas:"n v k"}
+.rw .n{grid-area:n}
+.rw .v{grid-area:v;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.rw .k{grid-area:k;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+.rw .b{grid-area:b;height:10px;border-radius:5px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden}
+.rw .b i{display:block;height:100%;border-radius:5px;background:color-mix(in srgb,var(--ink) 55%,transparent)}
+.rw.top .b i{background:var(--v)}
+.tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:13px;font-weight:600;background:var(--bg);border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.rw.top .tag{background:var(--v);border-color:var(--v);color:var(--bi)}
+.shot{margin:0}
+.shot img{border-radius:12px;border:1px solid var(--line);width:100%}
+.shot figcaption{margin-top:10px;font-size:14px;color:var(--mute)}
+.sub{margin-top:clamp(40px,5vw,72px)}
+.job h3{margin-bottom:4px}
+.role{font-weight:600;margin:0}
+.when{margin:0 0 16px;color:var(--mute);font-size:15px}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.mini div{background:var(--soft);border-radius:10px;padding:12px 14px}
+.mini dt{font:800 32px/1 var(--d);color:var(--v);white-space:nowrap}
+.mini dd{margin:6px 0 0;font-size:13.5px;line-height:1.4;color:var(--mute)}
+.edu .gpa{font:800 clamp(40px,4vw,56px)/1 var(--d);margin:14px 0 4px;white-space:nowrap}
+.edu .gpa small{font-size:.45em;font-weight:700;color:var(--mute);margin-left:6px}
+.skills{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:14px 28px;margin:22px 0 0;padding-top:22px;border-top:3px solid var(--ink)}
+.skills dt{font-weight:700}
+.skills dd{margin:0;display:flex;flex-wrap:wrap;gap:6px 8px}
+.skills dd>span{padding:2px 10px;border-radius:999px;background:var(--soft);font-size:15px;white-space:nowrap}
+.contact{background:var(--band);color:var(--bi);border-top:0}
+.contact h2{max-width:18em}
+.mail{display:block;margin:28px 0 8px;font:800 clamp(28px,5.4vw,68px)/1.05 var(--d);color:var(--bi);overflow-wrap:anywhere;text-decoration-color:var(--bi)}
+.contact .btn{border-color:var(--bi);background:var(--bi);color:#fff}
+.contact .btn.o{background:transparent;color:var(--bi)}
+.contact .btn.o:hover{background:rgba(255,255,255,.25)}
+.contact .btn:focus-visible{outline-color:#fff}
+.contact .cta{margin-top:22px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:clamp(48px,6vw,88px);padding-top:18px;border-top:1px solid rgba(23,12,8,.35);font-size:14px;font-weight:500}
+@media (max-width:860px){.hero .in,.two,.two.w,.two.r,.two.flip{grid-template-columns:minmax(0,1fr)}.two.flip>:first-child{order:0}.figs{margin-top:4px}.route ol{grid-template-columns:minmax(0,1fr);gap:16px}.route li{padding:0 0 0 40px}.route li:not(:last-child)::after{top:24px;bottom:-16px;left:10px;right:auto;width:4px;height:auto}}
+@media (max-width:600px){.nav{flex-wrap:wrap}.links{order:3;flex-basis:100%;margin:0 -8px}.nav .btn{min-height:40px;padding:0 14px}.who{grid-template-columns:minmax(0,1fr)}.ph{margin-bottom:16px}.meta,.skills{grid-template-columns:minmax(0,1fr);gap:2px 0}.meta dd{margin-bottom:8px}.skills dd{margin-bottom:12px}.stats{grid-template-columns:minmax(0,1fr)}.mini{grid-template-columns:repeat(2,minmax(0,1fr))}.plot{grid-template-columns:minmax(0,1fr);row-gap:2px;min-width:760px}.ln{display:block;width:max-content;background:none;font-size:13px;padding:6px 8px 2px 0}.gl{left:0}.stats div{margin-bottom:16px}.pp{grid-template-columns:minmax(0,1fr)}.hb .hr{grid-template-columns:4.2em minmax(0,1fr);gap:10px}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top"><span class="en">Yinuo Zhang</span><span class="zh">张一诺</span></a>
+  <nav class="links" aria-label="Sections">
+    <a href="#research"><span class="en">Research</span><span class="zh">研究</span></a>
+    <a href="#projects"><span class="en">Projects</span><span class="zh">项目</span></a>
+    <a href="#experience"><span class="en">Experience</span><span class="zh">实习</span></a>
+    <a href="#education"><span class="en">Education</span><span class="zh">教育</span></a>
+    <a href="#contact"><span class="en">Contact</span><span class="zh">联系</span></a>
+  </nav>
+  <button class="btn o" id="lang" type="button" aria-label="Switch language / 切换语言"><span class="en">中文</span><span class="zh">EN</span></button>
+  <a class="btn en" href="assets/Yinuo_Zhang_Resume.pdf">Résumé</a>
+  <a class="btn zh" href="assets/Zhang_Yinuo_CV_zh.pdf">简历</a>
+</header>
+
+<main>
+<section class="band hero" id="top">
+  <div class="in">
+    <div class="who">
+      <img class="ph" src="assets/photo.jpg" alt="Portrait of Yinuo Zhang" width="124" height="124">
+      <div>
+        <h1><span class="en">Yinuo (Andy) Zhang</span><span class="zh">张一诺</span></h1>
+        <p class="alt"><span class="en">张一诺, data science at Brown University</span><span class="zh">Yinuo (Andy) Zhang，布朗大学数据科学</span></p>
+      </div>
+      <p class="lead">
+        <span class="en">I'm finishing an Sc.M. in Data Science at Brown (May 2027). My work keeps returning to one question: does this number measure what we think it does? At JD Logistics that meant reconciling conversion definitions across reports. On teacher documents it meant judging topics that have no labels. On AWS Trainium2 it means testing whether profiler metrics predict real latency.</span>
+        <span class="zh">布朗大学数据科学硕士在读，2027 年 5 月毕业。我的工作总绕着一个问题：这个数字衡量的，真是我们以为的东西吗？在京东物流，是统一不同报表的转化率口径；在教师文本项目里，是在没有标签的情况下评估主题；在 AWS Trainium2 上，是检验 profile 指标能否预测真实延迟。</span>
+      </p>
+      <p class="seek"><span class="en">Looking for data science, LLM application and ML infrastructure roles starting mid-2027.</span><span class="zh">求职方向：2027 届数据分析 / 数据科学、大模型应用、AI Infra；意向城市：北京、上海、杭州。</span></p>
+      <div class="cta">
+        <a class="btn en" href="mailto:yinuo_zhang3@brown.edu">Email me</a>
+        <a class="btn zh" href="mailto:andy_zhangyinuo@163.com">发邮件</a>
+        <a class="btn o en" href="assets/Yinuo_Zhang_Resume.pdf">Résumé (PDF)</a>
+        <a class="btn o zh" href="assets/Zhang_Yinuo_CV_zh.pdf">中文简历（PDF）</a>
+      </div>
+    </div>
+    <div class="figs">
+      <a class="hold" href="#education"><span class="fv">4.0</span><span class="fd"><span class="en">GPA in Brown's Sc.M. in Data Science</span><span class="zh">布朗大学数据科学硕士 GPA</span></span></a>
+      <a href="#team"><span class="fv">88,941</span><span class="fd"><span class="en">teacher documents organized into 67 topics and 9 categories</span><span class="zh">篇教师文本，归纳为 67 个主题、9 个类别</span></span></a>
+      <a href="#map"><span class="fv">0.60→0.71</span><span class="fd"><span class="en">Recall@8 for the MAP agent after my embedding-model comparison</span><span class="zh">MAP 智能体的检索 Recall@8（我做的 embedding 模型对比）</span></span></a>
+      <a href="#experience"><span class="fv">~120K</span><span class="fd"><span class="en">lead and opportunity records cleaned from ~8 sources at JD Logistics</span><span class="zh">行京东物流线索与商机数据，来自约 8 个来源</span></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band trace" aria-labelledby="tl-h">
+  <div class="in">
+    <div class="hd">
+      <h2 id="tl-h"><span class="en">2021 to 2027: from statistics coursework to LLM serving research</span><span class="zh">2021–2027：从统计学课程到大模型推理研究</span></h2>
+      <p><span class="en">Read it like a profiler trace: one lane per kind of work, one span per role. Hatched means planned. Select a span to jump to it.</span><span class="zh">像读 profiler trace 一样：每条泳道是一类经历，每个色块是一段经历，斜线表示尚未发生。点击色块跳到对应内容。</span></p>
+    </div>
+    <div class="tw" id="tw"><div class="plot" id="plot"></div></div>
+  </div>
+</section>
+
+<section class="band" id="research">
+  <div class="in">
+    <h2 class="hold"><span class="en">When do profiler metrics predict faster LLM serving?</span><span class="zh">profile 指标什么时候能预测推理变快？</span></h2>
+    <div class="two">
+      <div>
+        <dl class="meta">
+          <dt><span class="en">Status</span><span class="zh">状态</span></dt><dd><span class="en">Ongoing, 2026 to now; first-author paper in preparation</span><span class="zh">进行中（2026 年至今），第一作者论文撰写中</span></dd>
+          <dt><span class="en">Hardware</span><span class="zh">硬件</span></dt><dd><span class="en">AWS Trainium2 (trn2.48xlarge), 2 to 8 chips</span><span class="zh">AWS Trainium2（trn2.48xlarge），2–8 颗芯片</span></dd>
+          <dt><span class="en">Models</span><span class="zh">模型</span></dt><dd>Llama-3.3-70B, Qwen3-32B, Gemma-4-31B</dd>
+          <dt><span class="en">Stack</span><span class="zh">工具</span></dt><dd><span class="en">vLLM-Neuron, AWS Neuron SDK and profiler, Python</span><span class="zh">vLLM-Neuron、AWS Neuron SDK 与 profiler、Python</span></dd>
+        </dl>
+        <p class="ctx"><span class="en">On Trainium2, vLLM-Neuron serves each request with an ahead-of-time compiled graph, padding the batch size or context width to a supported shape. So performance can change without touching the model, just by changing the compiled shapes. Engineers choose those changes from three profile signals: engine utilization, bytes moved against bandwidth, and scaling across tensor-parallel degrees. None of them measures what a change will actually recover. This project tests when they do, and whether the answer can be known before the run.</span><span class="zh">在 Trainium2 上，vLLM-Neuron 用预先编译（AOT）的计算图服务每个请求，把 batch 大小或上下文宽度补齐到支持的形状。所以不改模型、只改编译形状，性能就会变。工程师通常依据三类 profile 信号决定改什么：引擎利用率、搬运字节数与带宽之比、随张量并行度的扩展情况。但它们都不能直接告诉你一次改动能换回多少延迟。这个项目检验这些信号什么时候靠得住，以及能否在运行之前就预测出来。</span></p>
+        <p><b><span class="en">My role.</span><span class="zh">我的角色：</span></b> <span class="en">First author. I designed and ran the experiments, attributed device profiles to kernel source lines, derived the predictions and recorded them before each run, and am writing the paper. The Gemma-4-31B port and its optimized decode kernel come from collaborators; I measured and analyzed them.</span><span class="zh">第一作者。设计并执行实验，把设备 profile 归因到 kernel 源码行，从源码推导预测并在每次运行前登记，负责撰写论文。Gemma-4-31B 移植版及其优化后的 decode kernel 来自合作者，我负责测量和分析。</span></p>
+      </div>
+      <div class="hold">
+        <div class="panel">
+          <h3><span class="en">Results coming with the paper</span><span class="zh">结果将随论文公开</span></h3>
+          <p style="margin:8px 0 4px"><span class="en">The paper asks three questions:</span><span class="zh">论文回答三个问题：</span></p>
+          <ul class="m">
+            <li><span class="en">How much matrix-engine time is model math, and how much is layout work?</span><span class="zh">矩阵引擎的忙碌时间里，多少是模型计算，多少是数据重排？</span></li>
+            <li><span class="en">Why can reading fewer KV-cache bytes make decoding slower, and can it be predicted?</span><span class="zh">为什么读更少的 KV cache 反而让 decode 变慢？能否提前预测？</span></li>
+            <li><span class="en">How should a fixed chip budget be split into replicas?</span><span class="zh">固定的芯片预算该怎么拆成副本？</span></li>
+          </ul>
+          <p style="margin:12px 0 0"><span class="en">Findings, figures, paper and code will be posted here once the paper is public. Happy to discuss the work in an interview.</span><span class="zh">论文公开后，结论、图表、论文和代码会放在这里。面试中可以详细交流。</span></p>
+        </div>
+      </div>
+    </div>
+
+    <figure class="route">
+      <h3><span class="en">How each experiment runs</span><span class="zh">每个实验怎么做</span></h3>
+      <ol style="--n:5">
+        <li class="k"><b><span class="en">Predict</span><span class="zh">预测</span></b><span class="en">derive the expected result from kernel source and record it before the run</span><span class="zh">从 kernel 源码推出预期结果，并在运行前登记</span></li>
+        <li><b><span class="en">Change one thing</span><span class="zh">只改一处</span></b><span class="en">vary a single compiled parameter at a fixed workload</span><span class="zh">负载固定，每次只改一个编译参数</span></li>
+        <li><b><span class="en">Repeat</span><span class="zh">重复</span></b><span class="en">3 independent server launches per setting</span><span class="zh">每个设置独立启动服务 3 次</span></li>
+        <li><b><span class="en">Measure</span><span class="zh">测量</span></b><span class="en">client latency with bootstrap confidence intervals; device profiles attributed to source lines</span><span class="zh">客户端延迟附 bootstrap 置信区间；设备 profile 归因到源码行</span></li>
+        <li class="k"><b><span class="en">Re-check</span><span class="zh">复核</span></b><span class="en">under open-loop ShareGPT traffic with Poisson arrivals</span><span class="zh">在开环 ShareGPT + Poisson 到达的负载下复核</span></li>
+      </ol>
+    </figure>
+
+
+
+
+    <p class="lim"><b><span class="en">Scope.</span><span class="zh">范围：</span></b> <span class="en">One instance type (trn2.48xlarge), three model families, and an unofficial Gemma port. The results are not yet peer reviewed. Scripts, data and the dated predictions will be released with the paper.</span><span class="zh">单一实例类型（trn2.48xlarge）、三个模型系列，Gemma 为非官方移植版；结果尚未经过同行评审。脚本、数据和带日期的预测记录将随论文一并公开。</span></p>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="in" id="team">
+    <h2><span class="en">88,941 teacher documents, 67 topics, 9 categories the partner adopted</span><span class="zh">88,941 篇教师文本、67 个主题、9 个被合作方采用的类别</span></h2>
+    <div class="two">
+      <div>
+        <dl class="meta">
+          <dt><span class="en">When</span><span class="zh">时间</span></dt><dd><span class="en">Summer 2026</span><span class="zh">2026 年夏季</span></dd>
+          <dt><span class="en">Partner</span><span class="zh">合作方</span></dt><dd><span class="en">Connecticut TEAM program, through Brown's DATA 2050 practicum</span><span class="zh">康涅狄格州 TEAM 项目（布朗 DATA 2050 实践课）</span></dd>
+          <dt><span class="en">Stack</span><span class="zh">工具</span></dt><dd>Python, LDA, NMF, BERTopic, GPU embeddings, Slurm</dd>
+        </dl>
+        <p class="ctx"><span class="en">Teachers' growth plans, performance-profile notes and reflection papers come with no labels, so the work was as much about judging topics as finding them.</span><span class="zh">教师的成长计划、表现档案记录和反思文章都没有标签，所以重点不只是找出主题，还要判断主题好不好。</span></p>
+        <ul class="m">
+          <li><span class="en">Built Python workflows comparing LDA, NMF and BERTopic.</span><span class="zh">搭建 Python 流程，对比 LDA、NMF 与 BERTopic。</span></li>
+          <li><span class="en">Scaled to the full corpus with cached GPU embeddings and Slurm jobs.</span><span class="zh">用 GPU 嵌入缓存和 Slurm 任务扩展到全量语料。</span></li>
+          <li><span class="en">Judged topics by NPMI coherence, keyword overlap and representative documents.</span><span class="zh">用 NPMI 一致性、关键词重叠和代表文档评估主题质量。</span></li>
+          <li><span class="en">Delivered interactive similarity and hierarchy views that keep the keyword evidence and the topic-to-category mapping visible.</span><span class="zh">交付交互式相似度与层次聚类可视化，保留关键词证据和主题到类别的映射表。</span></li>
+        </ul>
+        <p class="lim"><b><span class="en">Limits.</span><span class="zh">说明：</span></b> <span class="en">The 9 categories were organized with LLM help and adopted by the partner. They are not ground-truth labels, so there is no accuracy score to report.</span><span class="zh">9 个类别借助大模型整理、经合作方采用，并不是人工标注的真实标签，因此没有分类准确率可报告。</span></p>
+      </div>
+      <figure class="panel">
+        <h3><span class="en">Assessment and feedback is the largest theme, with 30% of documents</span><span class="zh">“评估、反馈与证据”是最大的类别，占 30% 的文档</span></h3>
+        <ol class="rows" id="cats"><li class="rw h"><span class="n"><span class="en">Category</span><span class="zh">类别</span></span><span class="v"><span class="en">Documents</span><span class="zh">文档数</span></span><span class="k"><span class="en">Topics</span><span class="zh">主题数</span></span></li></ol>
+        <figcaption class="cap"><span class="en">Each document counted once, under its primary topic.</span><span class="zh">每篇文档只按其主要主题计一次。</span></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="in sub" id="map">
+    <h2><span class="en">MAP: a clinical-record agent that searches only the signed-in patient's records, and cites them</span><span class="zh">MAP：只检索当前患者的记录、回答附带引用的医疗记录问答智能体</span></h2>
+    <div class="two w">
+      <div>
+        <dl class="meta">
+          <dt><span class="en">When</span><span class="zh">时间</span></dt><dd><span class="en">Sep 2026 to now</span><span class="zh">2026.09 至今</span></dd>
+          <dt><span class="en">Course</span><span class="zh">课程</span></dt><dd><span class="en">Harvard AC215, team project</span><span class="zh">哈佛 AC215 小组项目</span></dd>
+          <dt><span class="en">Stack</span><span class="zh">工具</span></dt><dd>Gemini 3.1 Flash-Lite, HAPI FHIR, PostgreSQL + pgvector, FastAPI, Streamlit, Docker Compose, GitHub Actions, W&amp;B</dd>
+        </dl>
+        <p class="ctx"><span class="en">A ReAct agent answers questions about a patient's records by calling two tools: HAPI FHIR queries and pgvector search. FHIR records of 171 synthetic Synthea patients are split into about 255K text chunks. Retrieval is scoped to one patient and authorized before any search, and each answer cites the FHIR resources it used.</span><span class="zh">ReAct 智能体通过 HAPI FHIR 查询和 pgvector 向量检索两个工具回答病历问题。Synthea 合成数据集中 171 名患者的 FHIR 记录被切分为约 25.5 万个文本块；检索按患者隔离、先校验权限，每个回答都附带所用 FHIR 资源的引用。</span></p>
+        <h3><span class="en">What I built</span><span class="zh">我负责的部分</span></h3>
+        <ul class="m">
+          <li><span class="en">The patient-scoped retrieval path: authorization before search, embedding-signature checks, pgvector search, bounded context, extractive answers with citations, API wiring, demo data and 31 tests.</span><span class="zh">按患者隔离的检索链路：先鉴权后检索、嵌入签名校验、pgvector 检索、有界上下文、带引用的抽取式回答、API 接线、演示数据和 31 个测试。</span></li>
+          <li><span class="en">Tier-1 retrieval evaluation: Recall, Precision, MRR, MAP and Hit@K metrics, a <code>/rag/search</code> endpoint, a runner that logs to W&amp;B, and a 266-question set over 20 patients.</span><span class="zh">Tier 1 检索评估：Recall、Precision、MRR、MAP、Hit@K 指标，<code>/rag/search</code> 接口，记录到 W&amp;B 的评估 runner，以及覆盖 20 名患者的 266 道题库。</span></li>
+          <li><span class="en">An offline comparison of 5 embedding models that selected bge-base-en-v1.5 to replace MiniLM.</span><span class="zh">离线对比 5 个 embedding 模型，选出 bge-base-en-v1.5 替换 MiniLM。</span></li>
+        </ul>
+        <p class="small mute"><span class="en">Teammates built the agent, the frontend, data ingestion and the Google Cloud deployment.</span><span class="zh">智能体、前端、数据接入和 Google Cloud 部署由队友完成。</span></p>
+        <p class="lim"><b><span class="en">Limits.</span><span class="zh">说明：</span></b> <span class="en">All patient data is synthetic (Synthea). The Recall figures below measure retrieval only, not whether the final answer is correct.</span><span class="zh">所有患者数据均为 Synthea 合成数据；下方的 Recall 只衡量检索效果，不代表最终回答是否正确。</span></p>
+      </div>
+      <figure class="shot">
+        <img src="assets/map-chat.jpg" alt="MAP chat interface answering a question about a synthetic patient's history, with FHIR resource citations" width="1280" height="688" loading="lazy">
+        <figcaption><span class="en">Streamlit chat on a synthetic Synthea patient. The bracketed IDs are the cited FHIR resources.</span><span class="zh">Streamlit 对话界面（Synthea 合成患者）。方括号里是被引用的 FHIR 资源 ID。</span></figcaption>
+      </figure>
+    </div>
+    <figure class="route">
+      <h3><span class="en">My retrieval path: the patient check comes before any search</span><span class="zh">我负责的检索链路：先确认患者权限，再做任何检索</span></h3>
+      <ol>
+        <li><b><span class="en">Question</span><span class="zh">提问</span></b><span class="en">from the signed-in user, for one patient</span><span class="zh">来自已登录用户，针对某一位患者</span></li>
+        <li class="k"><b><span class="en">Authorize</span><span class="zh">鉴权</span></b><span class="en">confirm the user may see this patient, before searching</span><span class="zh">检索前先确认该用户有权查看这位患者</span></li>
+        <li><b><span class="en">Embed</span><span class="zh">向量化</span></b><span class="en">embed the query and check the embedding signature matches the index</span><span class="zh">把问题向量化，并校验嵌入签名与索引一致</span></li>
+        <li><b><span class="en">Search</span><span class="zh">检索</span></b><span class="en">pgvector search filtered to this patient's chunks</span><span class="zh">pgvector 检索，只在该患者的文本块中查找</span></li>
+        <li><b><span class="en">Bound</span><span class="zh">限长</span></b><span class="en">keep a bounded context of the top chunks</span><span class="zh">只保留有界的检索上下文</span></li>
+        <li class="k"><b><span class="en">Cite</span><span class="zh">引用</span></b><span class="en">extractive answer with traceable FHIR citations</span><span class="zh">抽取式回答，附带可追溯的 FHIR 引用</span></li>
+      </ol>
+    </figure>
+    <div class="two w">
+      <figure class="panel">
+        <h3><span class="en">Swapping the embedding model lifted Recall@8 from 0.60 to 0.71</span><span class="zh">换用新的 embedding 模型后，Recall@8 从 0.60 升到 0.71</span></h3>
+        <ol class="rows" id="emb"><li class="rw h"><span class="n"><span class="en">Model</span><span class="zh">模型</span></span><span class="v">Recall@8</span><span class="k">Hit@8</span></li></ol>
+        <figcaption class="cap"><span class="en">Dev split: 200 random patients, 389 questions, K = 8, run offline on CPU. The test split was left untouched. Bars share one axis starting at 0.</span><span class="zh">dev 集：随机 200 名患者、389 道题，K = 8，CPU 离线运行，未动 test 集。条形从 0 开始，共用同一刻度。</span></figcaption>
+      </figure>
+      <dl class="stats" style="align-content:start;margin-top:0">
+        <div><dt>+0.108</dt><dd><span class="en">Recall@8 over MiniLM. Patient-level bootstrap 95% CI [0.073, 0.145]; ahead at every K tested (5, 8, 12, 20).</span><span class="zh">相对 MiniLM 的 Recall@8 提升；按患者 bootstrap 的 95% 置信区间为 [0.073, 0.145]，在测试的每个 K（5、8、12、20）上都领先。</span></dd></div>
+        <div><dt>0.18→0.51</dt><dd><span class="en">Recall@8 on current-medication questions, the largest gain of any question type.</span><span class="zh">“当前用药”类问题的 Recall@8，是各类问题中提升最大的。</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="in">
+    <h2><span class="en">Internships: get the data and the definitions right, then build the dashboard</span><span class="zh">实习：先理顺数据和口径，再做看板</span></h2>
+    <div class="two w">
+      <article class="job">
+        <h3><span class="en">JD Logistics</span><span class="zh">京东物流</span></h3>
+        <p class="role"><span class="en">Data Analyst Intern</span><span class="zh">数据分析实习生</span></p>
+        <p class="when"><span class="en">Jun–Aug 2024, Shanghai</span><span class="zh">2024.06–2024.08，上海</span></p>
+        <dl class="mini">
+          <div><dt>~120K</dt><dd><span class="en">records cleaned</span><span class="zh">行数据清洗</span></dd></div>
+          <div><dt>~8</dt><dd><span class="en">data sources</span><span class="zh">个数据来源</span></dd></div>
+          <div><dt>2</dt><dd><span class="en">Tableau dashboards</span><span class="zh">个 Tableau 看板</span></dd></div>
+          <div><dt>~10</dt><dd><span class="en">people on the team using them</span><span class="zh">人的业务团队使用</span></dd></div>
+        </dl>
+        <ul class="m">
+          <li><span class="en">Cleaned lead and opportunity records in SQL (deduplication, imputation, field standardization) and maintained the analysis-ready datasets.</span><span class="zh">使用 SQL 清洗客户线索与商机数据，完成去重、缺失补全和字段统一，维护分析所需数据集。</span></li>
+          <li><span class="en">Standardized the lead-to-opportunity conversion definition (qualified leads, 30-day attribution window), which resolved inconsistencies between reports used for sales performance analysis.</span><span class="zh">统一线索到商机的转化率口径（有效线索、30 天归因窗口），解决不同报表数据对不上的问题，为销售表现分析提供统一的指标基础。</span></li>
+          <li><span class="en">Built interactive Tableau dashboards on conversion and sales performance for the business team.</span><span class="zh">搭建转化率与销售表现的 Tableau 交互看板，供业务团队使用。</span></li>
+        </ul>
+      </article>
+      <article class="job">
+        <h3><span class="en">CICC (China International Capital Corp.)</span><span class="zh">中国国际金融股份有限公司</span></h3>
+        <p class="role"><span class="en">Product Operations Intern</span><span class="zh">产品运营实习生</span></p>
+        <p class="when"><span class="en">Jun–Aug 2023, Shanghai</span><span class="zh">2023.06–2023.08，上海</span></p>
+        <ul class="m">
+          <li><span class="en">Analyzed investment-product data with Excel PivotTables to support promotion decisions.</span><span class="zh">使用 Excel 数据透视表分析投资产品数据，为推广决策提供数据支持。</span></li>
+          <li><span class="en">Maintained databases and documented standard operating procedures.</span><span class="zh">协助维护数据库，编写标准化操作流程（SOP）。</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="education">
+  <div class="in">
+    <h2><span class="en">Data science at Brown, applied math and statistics at UC Santa Barbara</span><span class="zh">布朗大学数据科学硕士，UCSB 应用数学与统计本科</span></h2>
+    <div class="two">
+      <article class="edu">
+        <h3><span class="en">Brown University</span><span class="zh">布朗大学</span></h3>
+        <p class="role"><span class="en">Sc.M. in Data Science</span><span class="zh">数据科学硕士</span></p>
+        <p class="when" style="margin:0"><span class="en">Sep 2025 – May 2027 (expected)</span><span class="zh">2025.09–2027.05（预计）</span></p>
+        <p class="gpa">4.0<small>/ 4.0 GPA</small></p>
+        <p><span class="en">A in Hands-on Data Science, Data Engineering, Machine Learning and Statistical Learning.</span><span class="zh">数据科学实践、数据工程、机器学习、统计学习均为 A。</span></p>
+      </article>
+      <article class="edu">
+        <h3><span class="en">UC Santa Barbara</span><span class="zh">加州大学圣巴巴拉分校</span></h3>
+        <p class="role"><span class="en">B.S. in Applied Math, Statistics &amp; Data Science</span><span class="zh">应用数学、统计与数据科学学士</span></p>
+        <p class="when" style="margin:0"><span class="en">Sep 2021 – Jun 2025</span><span class="zh">2021.09–2025.06</span></p>
+        <p class="gpa">3.87<small>/ 4.0 GPA</small></p>
+        <p><span class="en">Dean's Honors List; Distinction in the Major.</span><span class="zh">多学期院长荣誉榜；专业优秀毕业。</span></p>
+        <p><span class="en">Thesis: classifying customer complaints with a Bi-LSTM. Compared RNN, LSTM, CNN and Bi-LSTM on Word2Vec embeddings and handled class imbalance with oversampling and a weighted loss; the Bi-LSTM had the best validation accuracy and lowest loss.</span><span class="zh">毕业论文：基于 Bi-LSTM 的客户投诉文本分类。在 Word2Vec 词向量上比较 RNN、LSTM、CNN 与 Bi-LSTM，用过采样和加权损失处理类别不平衡；Bi-LSTM 验证准确率最高、损失最低。</span></p>
+      </article>
+    </div>
+    <dl class="skills" id="skills"></dl>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="in">
+    <h2><span class="en">Hiring for data science or ML systems in 2027? I'd be glad to talk.</span><span class="zh">正在招 2027 届数据科学或 AI 方向的同学？欢迎联系我。</span></h2>
+    <a class="mail en" href="mailto:yinuo_zhang3@brown.edu">yinuo_zhang3@brown.edu</a>
+    <a class="mail zh" href="mailto:andy_zhangyinuo@163.com">andy_zhangyinuo@163.com</a>
+    <p style="font-weight:500;margin-bottom:6px"><span class="en">Open to data science, LLM application and ML infrastructure roles.</span><span class="zh">求职方向：数据分析 / 数据科学、大模型应用、AI Infra；意向城市：北京、上海、杭州。</span></p>
+    <p style="font-weight:500"><span class="en">Outside work: basketball, fitness, travel and photography, philosophy and reading.</span><span class="zh">工作之外：篮球、健身、旅行与摄影、哲学与阅读。</span></p>
+    <div class="cta" id="cta">
+      <button class="btn" type="button" id="copy"><span class="en">Copy email</span><span class="zh">复制邮箱</span></button>
+      <a class="btn o" href="assets/Yinuo_Zhang_Resume.pdf"><span class="en">Résumé, English (PDF)</span><span class="zh">英文简历（PDF）</span></a>
+      <a class="btn o" href="assets/Zhang_Yinuo_CV_zh.pdf"><span class="en">Résumé, Chinese (PDF)</span><span class="zh">中文简历（PDF）</span></a>
+    </div>
+    <div class="foot">
+      <span>© 2026 Yinuo Zhang</span>
+      <span><span class="en">Updated December 2026</span><span class="zh">更新于 2026 年 12 月</span></span>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+  /* Add your profile URLs here to show them in the contact section. Empty strings stay hidden. */
+  const LINKS = { LinkedIn: '', GitHub: '', 'Google Scholar': '' };
+
+  const root = document.documentElement;
+  const isZh = () => root.lang.toLowerCase().startsWith('zh');
+  document.getElementById('lang').addEventListener('click', () => {
+    const next = isZh() ? 'en' : 'zh';
+    root.lang = next === 'zh' ? 'zh-CN' : 'en';
+    try { localStorage.setItem('lang', next); } catch (e) {}
+  });
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const bi = (en, zh) => `<span class="en">${esc(en)}</span><span class="zh">${esc(zh)}</span>`;
+  const fmt = n => n.toLocaleString('en-US');
+
+  /* Career trace */
+  const m = (y, mo) => new Date(y, mo - 1, 1);
+  const T0 = m(2021, 7), T1 = m(2028, 1);
+  const now = new Date();
+  const pct = d => Math.max(0, Math.min(100, (d - T0) / (T1 - T0) * 100));
+  const lanes = [
+    { k: 'edu', en: 'Study', zh: '学业' },
+    { k: 'job', en: 'Internships', zh: '实习' },
+    { k: 'res', en: 'Research', zh: '研究' },
+    { k: 'prj', en: 'Projects', zh: '项目' }
+  ];
+  const spans = [
+    { l: 'edu', a: m(2021, 9), b: m(2025, 7), c: 0, h: '#education', en: 'UC Santa Barbara, B.S.', zh: 'UCSB 本科', den: '2021–2025', dzh: '2021–2025' },
+    { l: 'edu', a: m(2025, 9), b: m(2027, 6), c: 0, h: '#education', en: 'Brown, Sc.M.', zh: '布朗大学 硕士' },
+    { l: 'job', a: m(2023, 6), b: m(2023, 9), c: 0, h: '#experience', side: 'r', en: 'CICC', zh: '中金' },
+    { l: 'job', a: m(2024, 6), b: m(2024, 9), c: 0, h: '#experience', side: 'r', en: 'JD Logistics', zh: '京东物流' },
+    { l: 'res', a: m(2026, 1), b: 'now', c: 1, h: '#research', side: 'r', fz: 1, en: 'Trainium2', zh: 'Trainium2' },
+    { l: 'prj', a: m(2026, 6), b: m(2026, 9), c: 1, h: '#team', side: 'l', en: 'TEAM topic modeling', zh: 'TEAM 主题建模' },
+    { l: 'prj', a: m(2026, 9), b: 'now', c: 1, h: '#map', side: 'r', en: 'MAP agent', zh: 'MAP 智能体' }
+  ];
+  const nowP = pct(now);
+  let i = 0;
+  const laneHtml = lanes.map(ln => {
+    const items = spans.filter(s => s.l === ln.k).map(s => {
+      const end = s.b === 'now' ? now : s.b;
+      const left = pct(s.a), w = Math.max(0.6, pct(end) - left);
+      const cls = ['sp', 'k' + s.c];
+      let style = `left:${left.toFixed(2)}%;width:${w.toFixed(2)}%;animation-delay:${(i++ * 70)}ms`;
+      if (s.b !== 'now' && end > now && now > s.a) {
+        const solid = ((now - s.a) / (end - s.a) * 100).toFixed(1);
+        cls.push('hat');
+        style += `;background:linear-gradient(90deg,var(--bi) ${solid}%,transparent ${solid}%),repeating-linear-gradient(135deg,var(--bi) 0 2px,transparent 2px 8px)`;
+      }
+      if (s.side) cls.push('out', s.side);
+      if (s.fz) cls.push('fz');
+      const date = s.den ? `<small>${bi(s.den, s.dzh)}</small>` : '';
+      return `<a class="${cls.join(' ')}" href="${s.h}" style="${style}"><span class="lb">${bi(s.en, s.zh)}</span>${date}</a>`;
+    }).join('');
+    return `<div class="ln">${bi(ln.en, ln.zh)}</div><div class="tr">${items}</div>`;
+  }).join('');
+  const years = [2022, 2023, 2024, 2025, 2026, 2027];
+  const ticks = years.map(y => `<i style="left:${pct(m(y, 1)).toFixed(2)}%"></i><span class="yr" style="left:${pct(m(y, 1)).toFixed(2)}%">${y}</span>`).join('');
+  const stamp = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}`;
+  const nowMark = nowP > 0 && nowP < 100 ? `<i class="now" style="left:${nowP.toFixed(2)}%"><b>${bi('Today, ' + stamp, '今天 ' + stamp)}</b></i>` : '';
+  const plot = document.getElementById('plot');
+  plot.innerHTML = `<div class="gl" aria-hidden="true">${ticks}${nowMark}</div>${laneHtml}<div class="axis"></div>`;
+  const tw = document.getElementById('tw');
+  requestAnimationFrame(() => { tw.scrollLeft = tw.scrollWidth; });
+
+  /* TEAM categories (from teaching_learning_67_subcategory_summary.csv) */
+  const cats = [
+    ['Assessment, Feedback, and Evidence', '评估、反馈与证据', 10, 26826],
+    ['Planning and Instructional Design', '教学规划与设计', 16, 12084],
+    ['Differentiation and Student Support', '差异化教学与学生支持', 4, 7337],
+    ['Classroom Climate, Behavior, and Routines', '课堂氛围、行为与常规', 12, 17348],
+    ['Engagement, Goals, and Student Development', '学习投入、目标与学生发展', 6, 4778],
+    ['Literacy and Language', '读写与语言', 7, 6994],
+    ['Mathematics and Science', '数学与科学', 3, 4324],
+    ['Arts, Music, PE, Health, and Applied Subjects', '艺术、音乐、体育、健康与应用学科', 8, 4976],
+    ['Technology Integration', '技术融合', 1, 4274]
+  ].sort((a, b) => b[3] - a[3]);
+  const cMax = cats[0][3];
+  document.getElementById('cats').insertAdjacentHTML('beforeend', cats.map((c, j) =>
+    `<li class="rw${j === 0 ? ' top' : ''}"><span class="n">${bi(c[0], c[1])}</span><span class="v">${fmt(c[3])}</span><span class="k">${c[2]}</span><span class="b"><i style="width:${(c[3] / cMax * 100).toFixed(1)}%"></i></span></li>`).join(''));
+
+  /* MAP embedder comparison (dev-200, K=8) */
+  const emb = [
+    ['bge-base-en-v1.5', .71, .87, ['chosen', '选用']],
+    ['nomic', .68, .86],
+    ['bge-small', .67, .83],
+    ['MiniLM', .60, .77, ['previous', '原方案']],
+    ['arctic-s', .59, .78]
+  ];
+  document.getElementById('emb').insertAdjacentHTML('beforeend', emb.map((e, j) =>
+    `<li class="rw${j === 0 ? ' top' : ''}"><span class="n">${esc(e[0])}${e[3] ? `<span class="tag">${bi(e[3][0], e[3][1])}</span>` : ''}</span><span class="v">${e[1].toFixed(2)}</span><span class="k">${Math.round(e[2] * 100)}%</span><span class="b"><i style="width:${(e[1] * 100).toFixed(0)}%"></i></span></li>`).join(''));
+
+  /* Skills */
+  const skills = [
+    ['Data & programming', '编程与数据', ['Python', 'SQL', 'MySQL', 'PostgreSQL', 'R', 'pandas', 'NumPy', 'scikit-learn']],
+    ['Statistics', '统计方法', [['Hypothesis testing', '假设检验'], ['Regression', '回归分析'], ['A/B testing', 'A/B 测试'], ['Experimental design', '实验设计'], 'Bootstrap']],
+    ['ML & LLM', '机器学习与大模型', ['PyTorch', 'BERTopic', 'LDA / NMF', 'TF-IDF', 'RAG', 'pgvector', 'Gemini API', 'vLLM', 'AWS Neuron']],
+    ['Tools', '工具', ['Tableau', 'Plotly', 'Excel', 'Docker', 'Linux', 'Slurm']],
+    ['Languages', '语言', [['Mandarin (native)', '中文（母语）'], ['English (TOEFL 110)', '英语（TOEFL 110）']]]
+  ];
+  document.getElementById('skills').innerHTML = skills.map(s =>
+    `<dt>${bi(s[0], s[1])}</dt><dd>${s[2].map(x => `<span>${Array.isArray(x) ? bi(x[0], x[1]) : esc(x)}</span>`).join('')}</dd>`).join('');
+
+  /* Optional profile links */
+  const cta = document.getElementById('cta');
+  Object.entries(LINKS).filter(([, u]) => /^https?:\/\//.test(u)).forEach(([name, u]) => {
+    const a = document.createElement('a');
+    a.className = 'btn o'; a.href = u; a.rel = 'noopener'; a.target = '_blank'; a.textContent = name;
+    cta.appendChild(a);
+  });
+
+  /* Copy email */
+  const copy = document.getElementById('copy');
+  copy.addEventListener('click', async () => {
+    const addr = isZh() ? 'andy_zhangyinuo@163.com' : 'yinuo_zhang3@brown.edu';
+    const label = copy.innerHTML;
+    try {
+      await navigator.clipboard.writeText(addr);
+      copy.innerHTML = bi('Copied', '已复制');
+    } catch (e) {
+      copy.innerHTML = bi('Copy failed: select the address above', '复制失败，请手动选择上方邮箱');
+    }
+    setTimeout(() => { copy.innerHTML = label; }, 2200);
+  });
+}
+</script>
+</body>
+</html>
