@@ -76,11 +76,18 @@ h1{font-size:clamp(46px,7.2vw,104px);letter-spacing:-.02em}
 .lead{grid-column:1/-1;margin:26px 0 10px;font-size:clamp(17px,1.45vw,19.5px);line-height:1.6;max-width:64ch}
 .seek{grid-column:1/-1;margin:0 0 20px;color:var(--mute)}
 .cta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
-.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:0;border-top:3px solid var(--ink)}
-.figs a{display:block;color:inherit;padding:14px 0 16px;border-bottom:1px solid var(--line);text-decoration:none}
-.figs a:hover .fd{color:var(--ink)}
-.figs .fv{display:block;font:800 clamp(34px,3.6vw,50px)/1 var(--d);color:var(--v);white-space:nowrap;letter-spacing:-.01em}
-.figs .fd{display:block;margin-top:6px;font-size:14px;line-height:1.45;color:var(--mute)}
+.paths{display:grid;margin:0;border-top:3px solid var(--ink)}
+.paths .ph2{margin:12px 0 2px;font-size:14px;font-weight:600;color:var(--mute)}
+.paths a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 18px;padding:15px 0 17px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.paths .pl{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.paths .pl::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--v);margin-right:8px;vertical-align:1px}
+.paths .pq{font:800 clamp(21px,2vw,26px)/1.12 var(--d);text-wrap:balance}
+.paths .pe{font-size:14px;line-height:1.45;color:var(--mute)}
+.paths .pl,.paths .pq,.paths .pe{grid-column:1}
+.paths .ar{grid-column:2;grid-row:1/4;align-self:center;font:800 26px/1 var(--d);font-style:normal;color:var(--v);transition:transform .15s}
+.paths a:hover .pq,.paths a:focus-visible .pq{text-decoration:underline;text-decoration-color:var(--v);text-decoration-thickness:2px;text-underline-offset:4px}
+.paths a:hover .ar{transform:translateX(4px)}
+.paths a:focus-visible{outline:3px solid var(--v);outline-offset:2px}
 .trace{background:var(--band);color:var(--bi);border-top:0}
 .trace .hd{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 40px;margin-bottom:22px}
 .trace h2{font-size:clamp(28px,3.3vw,44px);max-width:22em}
@@ -193,7 +200,26 @@ code{font-size:.92em;overflow-wrap:anywhere}
 .rw.top .b i{background:var(--v)}
 .tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:13px;font-weight:600;background:var(--bg);border:1px solid var(--line);color:var(--mute);white-space:nowrap}
 .rw.top .tag{background:var(--v);border-color:var(--v);color:var(--bi)}
-.shot{margin:0}
+.sub2{margin-top:clamp(36px,4.5vw,60px)}
+.sub2>h3,.sub2 h3:first-child{margin-bottom:12px}
+.rows.kw .rw .n{font-size:14px}
+.qq{margin:10px 0 16px;font:800 clamp(20px,2vw,26px)/1.2 var(--d)}
+.cmp2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+.cmp2 .ch{margin:0 0 8px;font-weight:700;font-size:15px}
+.hits{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:h}
+.hits li{counter-increment:h;display:grid;grid-template-columns:1.6em 7.2em minmax(0,1fr) auto;gap:0 8px;align-items:baseline;padding:6px 8px;border-radius:6px;background:var(--bg);font-size:14px;line-height:1.35}
+.hits li::before{content:counter(h);color:var(--mute);font-variant-numeric:tabular-nums}
+.hits .ty{color:var(--mute);font-size:13px}
+.hits .tx small{display:block;color:var(--mute);font-size:12.5px}
+.hits li.g{background:var(--v);color:#170c08}
+.hits li.g::before,.hits li.g .ty,.hits li.g small{color:#170c08}
+.hits .ok{font-size:16px}
+.tw2{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+.tbl th{text-align:left;font-size:13px;font-weight:700;color:var(--mute);padding:0 14px 8px 0;border-bottom:3px solid var(--ink)}
+.tbl td{padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td:first-child{font-weight:600;white-space:nowrap}
+.tbl td:nth-child(2){font-variant-numeric:tabular-nums;white-space:nowrap}.shot{margin:0}
 .shot img{border-radius:12px;border:1px solid var(--line);width:100%}
 .shot figcaption{margin-top:10px;font-size:14px;color:var(--mute)}
 .sub{margin-top:clamp(40px,5vw,72px)}
@@ -219,8 +245,8 @@ code{font-size:.92em;overflow-wrap:anywhere}
 .contact .btn:focus-visible{outline-color:#fff}
 .contact .cta{margin-top:22px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:clamp(48px,6vw,88px);padding-top:18px;border-top:1px solid rgba(23,12,8,.35);font-size:14px;font-weight:500}
-@media (max-width:860px){.hero .in,.two,.two.w,.two.r,.two.flip{grid-template-columns:minmax(0,1fr)}.two.flip>:first-child{order:0}.figs{margin-top:4px}.route ol{grid-template-columns:minmax(0,1fr);gap:16px}.route li{padding:0 0 0 40px}.route li:not(:last-child)::after{top:24px;bottom:-16px;left:10px;right:auto;width:4px;height:auto}}
-@media (max-width:600px){.nav{flex-wrap:wrap}.links{order:3;flex-basis:100%;margin:0 -8px}.nav .btn{min-height:40px;padding:0 14px}.who{grid-template-columns:minmax(0,1fr)}.ph{margin-bottom:16px}.meta,.skills{grid-template-columns:minmax(0,1fr);gap:2px 0}.meta dd{margin-bottom:8px}.skills dd{margin-bottom:12px}.stats{grid-template-columns:minmax(0,1fr)}.mini{grid-template-columns:repeat(2,minmax(0,1fr))}.plot{grid-template-columns:minmax(0,1fr);row-gap:2px;min-width:760px}.ln{display:block;width:max-content;background:none;font-size:13px;padding:6px 8px 2px 0}.gl{left:0}.stats div{margin-bottom:16px}.pp{grid-template-columns:minmax(0,1fr)}.hb .hr{grid-template-columns:4.2em minmax(0,1fr);gap:10px}}
+@media (max-width:860px){.hero .in,.two,.two.w,.two.r,.two.flip{grid-template-columns:minmax(0,1fr)}.two.flip>:first-child{order:0}.paths{margin-top:8px}.route ol{grid-template-columns:minmax(0,1fr);gap:16px}.route li{padding:0 0 0 40px}.route li:not(:last-child)::after{top:24px;bottom:-16px;left:10px;right:auto;width:4px;height:auto}}
+@media (max-width:600px){.nav{flex-wrap:wrap}.links{order:3;flex-basis:100%;margin:0 -8px}.nav .btn{min-height:40px;padding:0 14px}.who{grid-template-columns:minmax(0,1fr)}.ph{margin-bottom:16px}.meta,.skills{grid-template-columns:minmax(0,1fr);gap:2px 0}.meta dd{margin-bottom:8px}.skills dd{margin-bottom:12px}.stats{grid-template-columns:minmax(0,1fr)}.mini{grid-template-columns:repeat(2,minmax(0,1fr))}.plot{grid-template-columns:minmax(0,1fr);row-gap:2px;min-width:760px}.ln{display:block;width:max-content;background:none;font-size:13px;padding:6px 8px 2px 0}.gl{left:0}.stats div{margin-bottom:16px}.pp,.cmp2{grid-template-columns:minmax(0,1fr)}.hits li{grid-template-columns:1.2em 4.4em minmax(0,1fr) auto;gap:0 6px}.hits .ty{font-size:12.5px}.hb .hr{grid-template-columns:4.2em minmax(0,1fr);gap:10px}}
 </style>
 </head>
 <body>
@@ -259,12 +285,12 @@ code{font-size:.92em;overflow-wrap:anywhere}
         <a class="btn o zh" href="assets/Zhang_Yinuo_CV_zh.pdf">中文简历（PDF）</a>
       </div>
     </div>
-    <div class="figs">
-      <a class="hold" href="#education"><span class="fv">4.0</span><span class="fd"><span class="en">GPA in Brown's Sc.M. in Data Science</span><span class="zh">布朗大学数据科学硕士 GPA</span></span></a>
-      <a href="#team"><span class="fv">88,941</span><span class="fd"><span class="en">teacher documents organized into 67 topics and 9 categories</span><span class="zh">篇教师文本，归纳为 67 个主题、9 个类别</span></span></a>
-      <a href="#map"><span class="fv">0.60→0.71</span><span class="fd"><span class="en">Recall@8 for the MAP agent after my embedding-model comparison</span><span class="zh">MAP 智能体的检索 Recall@8（我做的 embedding 模型对比）</span></span></a>
-      <a href="#experience"><span class="fv">~120K</span><span class="fd"><span class="en">lead and opportunity records cleaned from ~8 sources at JD Logistics</span><span class="zh">行京东物流线索与商机数据，来自约 8 个来源</span></span></a>
-    </div>
+    <nav class="paths" aria-label="Start with a question">
+      <p class="ph2"><span class="en">Start with the question closest to your role</span><span class="zh">从和你的岗位最相关的问题看起</span></p>
+      <a href="#jd"><span class="pl"><span class="en">Data analytics</span><span class="zh">数据分析</span></span><span class="pq"><span class="en">Why did JD Logistics' sales reports give different conversion rates?</span><span class="zh">京东物流的销售报表，为什么算出了不同的转化率？</span></span><span class="pe"><span class="en">One conversion definition across reports; ~120K records from ~8 sources; 2 Tableau dashboards</span><span class="zh">统一跨报表的转化口径；约 8 个来源、12 万行数据；2 个 Tableau 看板</span></span><i class="ar" aria-hidden="true">→</i></a>
+      <a href="#map"><span class="pl"><span class="en">LLM applications</span><span class="zh">大模型应用</span></span><span class="pq"><span class="en">Which clinical-record questions does a better retrieval model fix?</span><span class="zh">换一个检索模型，哪些病历问题改善最多？</span></span><span class="pe"><span class="en">Recall@8 0.60 → 0.71 overall; 0.18 → 0.51 on current-medication questions</span><span class="zh">整体 Recall@8 0.60 → 0.71；“当前用药”类 0.18 → 0.51</span></span><i class="ar" aria-hidden="true">→</i></a>
+      <a href="#research"><span class="pl"><span class="en">AI infrastructure</span><span class="zh">AI Infra</span></span><span class="pq"><span class="en">Why can reading less KV cache make LLM serving slower?</span><span class="zh">为什么读更少的 KV cache，推理反而可能更慢？</span></span><span class="pe hold"><span class="en">First-author research on AWS Trainium2; predictions from kernel source, tested at fixed load</span><span class="zh">AWS Trainium2 上的第一作者研究；从 kernel 源码作出预测，再用固定负载实验验证</span></span><i class="ar" aria-hidden="true">→</i></a>
+    </nav>
   </div>
 </section>
 
@@ -284,7 +310,7 @@ code{font-size:.92em;overflow-wrap:anywhere}
     <div class="two">
       <div>
         <dl class="meta">
-          <dt><span class="en">Status</span><span class="zh">状态</span></dt><dd><span class="en">Ongoing, 2026 to now; first-author paper in preparation</span><span class="zh">进行中（2026 年至今），第一作者论文撰写中</span></dd>
+          <dt><span class="en">Status</span><span class="zh">状态</span></dt><dd><span class="en">Ongoing since 2026. First-author paper in preparation, to be submitted in December 2026</span><span class="zh">进行中（2026 年至今）；第一作者论文撰写中，计划 2026 年 12 月投稿</span></dd>
           <dt><span class="en">Hardware</span><span class="zh">硬件</span></dt><dd><span class="en">AWS Trainium2 (trn2.48xlarge), 2 to 8 chips</span><span class="zh">AWS Trainium2（trn2.48xlarge），2–8 颗芯片</span></dd>
           <dt><span class="en">Models</span><span class="zh">模型</span></dt><dd>Llama-3.3-70B, Qwen3-32B, Gemma-4-31B</dd>
           <dt><span class="en">Stack</span><span class="zh">工具</span></dt><dd><span class="en">vLLM-Neuron, AWS Neuron SDK and profiler, Python</span><span class="zh">vLLM-Neuron、AWS Neuron SDK 与 profiler、Python</span></dd>
@@ -349,6 +375,20 @@ code{font-size:.92em;overflow-wrap:anywhere}
         <figcaption class="cap"><span class="en">Each document counted once, under its primary topic.</span><span class="zh">每篇文档只按其主要主题计一次。</span></figcaption>
       </figure>
     </div>
+
+    <div class="two r sub2">
+      <div>
+        <h3><span class="en">How a category is built: one category, ten topics</span><span class="zh">一个类别是怎么来的：一个类别，十个主题</span></h3>
+        <p><span class="en">The topic model returns clusters of keywords, not categories. Ten of the 67 topics share one teaching practice: checking student work and acting on it. They range from rubric feedback on writing and formative versus summative checks to exit tickets, data-team meetings, IEP goals and progress, reading levels, and assessment inside PE and Spanish classes.</span><span class="zh">主题模型输出的是一组组关键词，不是类别。67 个主题里有 10 个围绕同一种教学实践：检查学生的学习成果，并据此调整教学。从写作评分量规的反馈、形成性与总结性评估，到 exit ticket、数据小组会议、IEP 目标与进度、阅读水平分级，再到体育课和西班牙语课里的评估，都归在这一类。</span></p>
+        <p><span class="en">Grouping by practice rather than by subject is why a PE fitness test and a Spanish speaking check sit next to writing rubrics.</span><span class="zh">因为是按教学实践而不是按学科归类，体育课的体能测试、西语课的口语检查才会和写作评分量规放在一起。</span></p>
+        <p class="lim"><b><span class="en">Shown here.</span><span class="zh">说明：</span></b> <span class="en">Only topic keywords and document counts; no teacher text.</span><span class="zh">这里只展示主题关键词和文档数，不展示任何教师原文。</span></p>
+      </div>
+      <figure class="panel">
+        <h3><span class="en">“Assessment, Feedback, and Evidence”: 10 topics, 26,826 documents</span><span class="zh">“评估、反馈与证据”：10 个主题，26,826 篇文档</span></h3>
+        <ol class="rows kw" id="tt"><li class="rw h"><span class="n"><span class="en">Top keywords of the topic</span><span class="zh">主题关键词</span></span><span class="v"><span class="en">Documents</span><span class="zh">文档数</span></span><span class="k"><span class="en">Topic</span><span class="zh">编号</span></span></li></ol>
+        <figcaption class="cap"><span class="en">First six keywords of each topic as the model ranked them. Documents counted under their primary topic.</span><span class="zh">每个主题按模型排序的前 6 个关键词；文档按其主要主题计数。</span></figcaption>
+      </figure>
+    </div>
   </div>
 
   <div class="in sub" id="map">
@@ -397,6 +437,27 @@ code{font-size:.92em;overflow-wrap:anywhere}
         <div><dt>0.18→0.51</dt><dd><span class="en">Recall@8 on current-medication questions, the largest gain of any question type.</span><span class="zh">“当前用药”类问题的 Recall@8，是各类问题中提升最大的。</span></dd></div>
       </dl>
     </div>
+
+    <figure class="panel sub2">
+      <h3><span class="en">Same question, same patient: MiniLM returned eight cholesterol lab results; bge-base put the prescription first</span><span class="zh">同一个问题、同一位患者：MiniLM 找回 8 条胆固醇化验结果，bge-base 第一条就是处方</span></h3>
+      <p class="qq"><span class="en">“What medicine am I taking for my high cholesterol?”</span><span class="zh">“我治疗高胆固醇吃的是什么药？”（原题为英文）</span></p>
+      <div class="cmp2">
+        <div><p class="ch"><span class="en">MiniLM, previous model</span><span class="zh">MiniLM（原方案）</span> · Recall@8 = 0</p><ol class="hits" id="hitA"></ol></div>
+        <div><p class="ch"><span class="en">bge-base-en-v1.5, chosen</span><span class="zh">bge-base-en-v1.5（选用）</span> · Recall@8 = 1</p><ol class="hits" id="hitB"></ol></div>
+      </div>
+      <figcaption class="cap"><span class="en">Top 8 chunks for one dev-split question about a synthetic patient. ✓ marks the record labelled as the answer, the active 2026 prescription; the older Simvastatin prescriptions are not labelled, so they do not count toward recall. MiniLM matched the word “cholesterol”; bge-base matched “medicine for” to prescriptions.</span><span class="zh">某道 dev 集题目（合成患者）检索到的前 8 个文本块。✓ 是被标注为答案的记录，即 2026 年仍有效的处方；更早的辛伐他汀处方不是标注答案，不计入召回。MiniLM 匹配的是“胆固醇”这个词，bge-base 匹配的是“吃什么药”这个意图。</span></figcaption>
+    </figure>
+    <div class="sub2">
+      <h3><span class="en">Which data is used where</span><span class="zh">各组数据分别用在哪里</span></h3>
+      <div class="tw2"><table class="tbl">
+        <thead><tr><th><span class="en">Dataset (all synthetic, Synthea)</span><span class="zh">数据集（均为 Synthea 合成数据）</span></th><th><span class="en">Patients</span><span class="zh">患者数</span></th><th><span class="en">Used for</span><span class="zh">用途</span></th></tr></thead>
+        <tbody>
+          <tr><td>Coherent Data Set</td><td>171</td><td><span class="en">Full ingestion run: about 255K text chunks, the scale quoted above</span><span class="zh">全量数据接入：约 25.5 万个文本块，即上文的规模数字</span></td></tr>
+          <tr><td>synthea-boston-v2</td><td>20</td><td><span class="en">The app's default data, and my 266-question Tier-1 set (188 dev, 78 test)</span><span class="zh">应用默认数据；我写的 Tier 1 题库，共 266 题（dev 188、test 78）</span></td></tr>
+          <tr><td>synthea-boston-1k → dev-200</td><td>1,000 → 200</td><td><span class="en">A teammate's generated question set; 200 random dev patients with their 389 questions (about 139K chunks) for the embedder comparison above. The test split was not used.</span><span class="zh">队友生成的问答集；从 dev 中随机抽 200 名患者及其 389 道题（约 13.9 万个文本块）做上面的 embedding 对比，未使用 test 集。</span></td></tr>
+        </tbody>
+      </table></div>
+    </div>
   </div>
 </section>
 
@@ -404,7 +465,7 @@ code{font-size:.92em;overflow-wrap:anywhere}
   <div class="in">
     <h2><span class="en">Internships: get the data and the definitions right, then build the dashboard</span><span class="zh">实习：先理顺数据和口径，再做看板</span></h2>
     <div class="two w">
-      <article class="job">
+      <article class="job" id="jd">
         <h3><span class="en">JD Logistics</span><span class="zh">京东物流</span></h3>
         <p class="role"><span class="en">Data Analyst Intern</span><span class="zh">数据分析实习生</span></p>
         <p class="when"><span class="en">Jun–Aug 2024, Shanghai</span><span class="zh">2024.06–2024.08，上海</span></p>
@@ -569,6 +630,19 @@ code{font-size:.92em;overflow-wrap:anywhere}
   ];
   document.getElementById('emb').insertAdjacentHTML('beforeend', emb.map((e, j) =>
     `<li class="rw${j === 0 ? ' top' : ''}"><span class="n">${esc(e[0])}${e[3] ? `<span class="tag">${bi(e[3][0], e[3][1])}</span>` : ''}</span><span class="v">${e[1].toFixed(2)}</span><span class="k">${Math.round(e[2] * 100)}%</span><span class="b"><i style="width:${(e[1] * 100).toFixed(0)}%"></i></span></li>`).join(''));
+
+  /* TEAM: the 10 topics in "Assessment, Feedback, and Evidence" (teaching_learning_67_topic_mapping.csv) */
+  const tt = [[0, 9014, "feedback · writing · rubric · student · work · rubrics"], [1, 8241, "assessment · formative · formative assessment · student · unit · summative"], [14, 3146, "reading · assessment · word · data · student · level"], [5, 2784, "assessment · data · student · progress · skill · iep"], [17, 1485, "data · team · assessment · student · instruction · data team"], [27, 824, "assessment · language · student · formative · spanish · vocabulary"], [20, 754, "assessment · physical · fitness · physical education · skill · unit"], [36, 317, "feedback · specific · specific feedback · skill · feedback student · performance"], [47, 208, "exit · exit ticket · ticket · slip · exit slip · assessment"], [76, 53, "portfolio · goal · student · assessment · work · process"]];
+  document.getElementById('tt').insertAdjacentHTML('beforeend', tt.map(([id, n, kw], j) =>
+    `<li class="rw${j === 0 ? ' top' : ''}"><span class="n">${esc(kw)}</span><span class="v">${fmt(n)}</span><span class="k">#${id}</span><span class="b"><i style="width:${(n / tt[0][1] * 100).toFixed(1)}%"></i></span></li>`).join(''));
+
+  /* MAP: top-8 chunks for dev question syn-84e2eb16-1-1 (dev200 results, K = 8) */
+  const T = { lab: ['Lab result', '检验结果'], ser: ['Lab history', '检验汇总'], rx: ['Prescription', '处方'], note: ['Clinical note', '临床记录'] };
+  const hitA = [['ser', '2026-03-16', 'HDL cholesterol, 10 readings 2018–2026', 'HDL 胆固醇，2018–2026 年共 10 次'], ['lab', '2018-07-19', 'Total cholesterol 241.65 mg/dL', '总胆固醇 241.65 mg/dL'], ['lab', '2025-03-16', 'Total cholesterol 185.88 mg/dL', '总胆固醇 185.88 mg/dL'], ['lab', '2023-03-17', 'HDL cholesterol 69.65 mg/dL', 'HDL 胆固醇 69.65 mg/dL'], ['lab', '2024-08-29', 'Total cholesterol 258.01 mg/dL', '总胆固醇 258.01 mg/dL'], ['lab', '2026-03-16', 'HDL cholesterol 30.86 mg/dL', 'HDL 胆固醇 30.86 mg/dL'], ['lab', '2018-07-19', 'HDL cholesterol 23.44 mg/dL', 'HDL 胆固醇 23.44 mg/dL'], ['lab', '2021-02-11', 'Total cholesterol 234.92 mg/dL', '总胆固醇 234.92 mg/dL']];
+  const hitB = [['rx', '2026-03-16', 'Simvastatin 10 mg tablet, active', '辛伐他汀 10 mg 片，有效', 1], ['rx', '2006-05-18', 'Simvastatin 20 mg tablet, active', '辛伐他汀 20 mg 片，有效'], ['rx', '2021-03-04', 'Simvastatin 10 mg tablet, completed', '辛伐他汀 10 mg 片，已结束'], ['rx', '2023-03-17', 'Simvastatin 10 mg tablet, completed', '辛伐他汀 10 mg 片，已结束'], ['rx', '2025-03-16', 'Simvastatin 10 mg tablet, completed', '辛伐他汀 10 mg 片，已结束'], ['rx', '2024-03-16', 'Simvastatin 10 mg tablet, completed', '辛伐他汀 10 mg 片，已结束'], ['note', '2024-08-29', 'History and physical note', '病史与体格检查记录'], ['rx', '2022-03-17', 'Simvastatin 10 mg tablet, completed', '辛伐他汀 10 mg 片，已结束']];
+  const hits = list => list.map(([t, d, en, zh, g]) => `<li${g ? ' class="g"' : ''}><span class="ty">${bi(T[t][0], T[t][1])}</span><span class="tx">${bi(en, zh)}<small>${d}</small></span>${g ? '<b class="ok" aria-label="labelled answer">✓</b>' : ''}</li>`).join('');
+  document.getElementById('hitA').innerHTML = hits(hitA);
+  document.getElementById('hitB').innerHTML = hits(hitB);
 
   /* Skills */
   const skills = [
